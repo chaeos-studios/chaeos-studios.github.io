@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Chæos Studios builds premium utilities for Android power users: Notch Touch, Transactr, 5G-4G Notifier and Tic-Tac-Pro.">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#121212">
     <meta name="color-scheme" content="dark">
     <title>Chæos Studios | Premium Android Utilities</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cg transform='translate(15.14 14.00) scale(0.02754)' fill='%239a9a9a'%3E%3Cpath d='M148 1305.9C128.6 1304.2 108.8 1297.3 92.3 1286.4C79.6 1278.1 27.8 1226.3 19.5 1213.7C12.7 1203.3 7.1 1191 3.3 1178L0.5 1168.5L0.2 657C-0 92.6 -0.6 139.3 6.2 120.2C14.3 97.2 20.7 88.6 55.7 54C91.5 18.5 99.5 12.9 126 5C141.5 0.4 150.8 0.1 251.5 0.1C367.3 0.1 371.5 0.4 395.7 12C413.1 20.3 419.3 25.3 449.2 55C488 93.7 497.6 109.3 502.6 142C504.8 156.6 504.7 1152.1 502.5 1165.7C499.5 1184.2 490.9 1204.6 479.8 1219.5C472.9 1228.7 425.4 1276.3 416.6 1282.8C402.6 1293 384 1301.2 366.8 1304.6C357.5 1306.5 167.2 1307.6 148 1305.9ZM843.6 503.9C825.6 501.2 805.5 492.9 790 481.7C781.7 475.7 732.6 426.6 725.8 417.5C714.8 403 706.8 384 703.5 365.3C701.2 352.3 701.3 152.4 703.5 139.4C706.8 120.7 714.9 102.3 726.6 86.8C734.4 76.4 782.2 29 791.3 22.6C805 13 820.9 6.2 839 2.3C846.9 0.6 854.7 0.5 955.5 0.5L1063.5 0.5L1075.2 3.7C1104.9 11.7 1114.1 17.9 1151.6 55.4C1186.5 90.3 1192.4 98.4 1199.9 121.5C1205.8 139.7 1205.5 132.4 1205.5 253.5L1205.5 365.5L1202.8 375.3C1194.8 404.4 1182.4 421.2 1135.7 466.4C1115.4 485.9 1099.9 495 1075.1 501.8L1065.5 504.5L957.5 504.6C898.1 504.7 846.9 504.4 843.6 503.9ZM840.5 1306C820.9 1304.3 802 1297.7 784.5 1286.3C772.6 1278.5 719.5 1226.7 708.4 1212C700.6 1201.7 693.1 1187.5 689.6 1176.1C683.8 1157.7 683.9 1160.8 684.2 1031.9L684.5 913.5L687.2 904C692 887.2 698.4 873.8 708.3 860C714.2 851.9 770.3 796.2 779 789.8C793.1 779.6 805 773.9 822.5 769.2L832.5 766.5L949.5 766.2C1073.3 765.9 1074.3 765.9 1090.7 770.6C1115.8 777.8 1126.1 785.2 1163.8 822.5C1201 859.3 1207.5 867.5 1215.9 888.6C1224.4 909.9 1224.1 903.1 1223.8 1039.8L1223.5 1160.5L1220.7 1170C1217 1182.6 1212.4 1193.2 1205.8 1203.8C1198.1 1216.4 1137 1277.9 1123.6 1286.6C1106 1297.9 1087.3 1304.2 1066 1306C1052.6 1307.1 853.9 1307.1 840.5 1306Z'/%3E%3C/g%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +16,14 @@
 
     <style>
         :root {
-            --bg: #000000;
-            --surface: #0f0f0f;
-            --line: #262626;
+            --bg: #121212;
+            --panel: #181818;
+            --panel-hover: #1e1e1e;
+            --line: #2b2b2b;
             --line-strong: #404040;
-            --text: #fafafa;
+            --text: #f5f5f5;
             --muted: #a3a3a3;
-            --white: #ffffff;
+                        --white: #ffffff;
             --font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
@@ -46,7 +49,7 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        ::selection { background: var(--white); color: var(--bg); }
+        ::selection { background: var(--white); color: #000; }
 
         a { color: inherit; }
 
@@ -75,7 +78,7 @@
             z-index: 10;
             padding: 12px 18px;
             background: var(--white);
-            color: var(--bg);
+            color: #000;
             font-weight: 600;
             text-decoration: none;
             border-radius: 10px;
@@ -104,13 +107,13 @@
             line-height: 1;
             text-decoration: none;
             white-space: nowrap;
-            color: var(--bg);
+            color: #000;
             background: var(--white);
             border: 1px solid var(--white);
             border-radius: 10px;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn:hover { background: #d4d4d4; border-color: #d4d4d4; }
+        .btn:hover { background: #d9d9d9; border-color: #d9d9d9; }
         .btn svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
 
         .btn-ghost {
@@ -118,12 +121,34 @@
             background: transparent;
             border-color: var(--line-strong);
         }
-        .btn-ghost:hover { background: var(--surface); border-color: var(--muted); }
+        .btn-ghost:hover { background: var(--panel-hover); border-color: var(--muted); }
+
+        /* --- Top bar --- */
+        .top { border-bottom: 1px solid var(--line); }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+        .brand svg { display: block; height: 28px; width: auto; fill: var(--text); }
 
         /* --- Hero --- */
-        .hero {
-            padding: clamp(72px, 16vh, 168px) 0 clamp(56px, 10vh, 112px);
-        }
+        .hero { padding: clamp(64px, 13vh, 144px) 0 clamp(64px, 11vh, 120px); }
+
+        .hero-copy { animation: settle 0.9s ease both; }
 
         h1 {
             margin: 0;
@@ -132,37 +157,37 @@
             line-height: 0.88;
             letter-spacing: -0.055em;
             color: var(--white);
-            animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
         }
         h1 .line { display: block; }
 
         .tagline {
             max-width: 34ch;
             margin: 32px 0 0;
-            font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+            font-size: clamp(1.1rem, 2.2vw, 1.3rem);
             line-height: 1.5;
             color: var(--muted);
-            animation: rise 0.8s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
         }
 
-        .hero-actions {
-            margin-top: 36px;
-            animation: rise 0.8s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        }
+        .hero-actions { margin-top: 36px; }
 
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: none; }
+        @keyframes settle {
+            from { opacity: 0; }
+            to   { opacity: 1; }
         }
 
         /* --- App list --- */
         .apps { scroll-margin-top: 24px; }
+        .apps:focus { outline: none; }
 
         .app-list {
             list-style: none;
             margin: 0;
             padding: 0;
-            border-top: 1px solid var(--line);
+            overflow: hidden;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
         .app {
@@ -170,12 +195,12 @@
             grid-template-columns: auto 1fr auto;
             align-items: center;
             gap: 20px 28px;
-            padding: 28px 24px;
-            margin: 0 -24px;
-            border-bottom: 1px solid var(--line);
+            padding: 28px 32px;
+            border-top: 1px solid var(--line);
             transition: background-color 0.2s ease;
         }
-        .app:hover { background: var(--surface); }
+        .app:first-child { border-top: 0; }
+        .app:hover { background: var(--panel-hover); }
 
         .app-icon {
             display: block;
@@ -183,8 +208,8 @@
             height: 64px;
             border-radius: 15px;
             object-fit: cover;
-            background: #1a1a1a;
-            border: 1px solid var(--line);
+            background: #222;
+            border: 1px solid var(--line-strong);
         }
 
         .app-title {
@@ -222,7 +247,7 @@
             font-size: 0.875rem;
             font-weight: 500;
             color: var(--muted);
-            border: 1px solid var(--line);
+            border: 1px solid var(--line-strong);
             border-radius: 999px;
             white-space: nowrap;
         }
@@ -239,7 +264,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 20px 32px;
-            padding-top: 32px;
+            padding-top: 28px;
             padding-bottom: 40px;
         }
 
@@ -263,12 +288,21 @@
         .footer-links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
 
         /* --- Small screens --- */
-        @media (max-width: 680px) {
+        @media (max-width: 760px) {
             .wrap { padding: 0 20px; }
-            .app { grid-template-columns: auto 1fr; padding: 24px 20px; margin: 0 -20px; gap: 18px 16px; }
+            .app { grid-template-columns: auto 1fr; align-items: start; padding: 24px 20px; gap: 18px 16px; }
             .app-icon { width: 56px; height: 56px; border-radius: 13px; }
             .app .btn, .app .status { grid-column: 1 / -1; width: 100%; justify-content: center; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 400px) {
+            .btn { padding: 0 14px; }
+            .brand { gap: 10px; }
+        }
+
+        @media (max-width: 349px) {
+            .brand span { display: none; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -288,83 +322,97 @@
 
     <a class="skip-link" href="#apps">Skip to apps</a>
 
-    <header class="hero">
-        <div class="wrap">
-            <h1>Chæos <span class="line">Studios</span></h1>
-            <p class="tagline">Premium Utilities for Android Power Users</p>
-            <div class="hero-actions">
-                <a class="btn" href="#apps">View apps</a>
+    <header class="top">
+        <div class="wrap bar">
+            <div class="brand">
+                <svg viewBox="0 0 1224 1307" aria-hidden="true" focusable="false"><path d="M148 1305.9C128.6 1304.2 108.8 1297.3 92.3 1286.4C79.6 1278.1 27.8 1226.3 19.5 1213.7C12.7 1203.3 7.1 1191 3.3 1178L0.5 1168.5L0.2 657C-0 92.6 -0.6 139.3 6.2 120.2C14.3 97.2 20.7 88.6 55.7 54C91.5 18.5 99.5 12.9 126 5C141.5 0.4 150.8 0.1 251.5 0.1C367.3 0.1 371.5 0.4 395.7 12C413.1 20.3 419.3 25.3 449.2 55C488 93.7 497.6 109.3 502.6 142C504.8 156.6 504.7 1152.1 502.5 1165.7C499.5 1184.2 490.9 1204.6 479.8 1219.5C472.9 1228.7 425.4 1276.3 416.6 1282.8C402.6 1293 384 1301.2 366.8 1304.6C357.5 1306.5 167.2 1307.6 148 1305.9ZM843.6 503.9C825.6 501.2 805.5 492.9 790 481.7C781.7 475.7 732.6 426.6 725.8 417.5C714.8 403 706.8 384 703.5 365.3C701.2 352.3 701.3 152.4 703.5 139.4C706.8 120.7 714.9 102.3 726.6 86.8C734.4 76.4 782.2 29 791.3 22.6C805 13 820.9 6.2 839 2.3C846.9 0.6 854.7 0.5 955.5 0.5L1063.5 0.5L1075.2 3.7C1104.9 11.7 1114.1 17.9 1151.6 55.4C1186.5 90.3 1192.4 98.4 1199.9 121.5C1205.8 139.7 1205.5 132.4 1205.5 253.5L1205.5 365.5L1202.8 375.3C1194.8 404.4 1182.4 421.2 1135.7 466.4C1115.4 485.9 1099.9 495 1075.1 501.8L1065.5 504.5L957.5 504.6C898.1 504.7 846.9 504.4 843.6 503.9ZM840.5 1306C820.9 1304.3 802 1297.7 784.5 1286.3C772.6 1278.5 719.5 1226.7 708.4 1212C700.6 1201.7 693.1 1187.5 689.6 1176.1C683.8 1157.7 683.9 1160.8 684.2 1031.9L684.5 913.5L687.2 904C692 887.2 698.4 873.8 708.3 860C714.2 851.9 770.3 796.2 779 789.8C793.1 779.6 805 773.9 822.5 769.2L832.5 766.5L949.5 766.2C1073.3 765.9 1074.3 765.9 1090.7 770.6C1115.8 777.8 1126.1 785.2 1163.8 822.5C1201 859.3 1207.5 867.5 1215.9 888.6C1224.4 909.9 1224.1 903.1 1223.8 1039.8L1223.5 1160.5L1220.7 1170C1217 1182.6 1212.4 1193.2 1205.8 1203.8C1198.1 1216.4 1137 1277.9 1123.6 1286.6C1106 1297.9 1087.3 1304.2 1066 1306C1052.6 1307.1 853.9 1307.1 840.5 1306Z"/></svg>
+                <span>Chæos Studios</span>
             </div>
+            <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chaosclash6000@gmail.com" target="_blank" rel="noopener noreferrer">Contact Support<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
     </header>
 
-    <main id="apps" class="apps" tabindex="-1">
-        <div class="wrap">
-            <h2 class="sr-only">Our apps</h2>
-            <ul class="app-list">
-
-                <li class="app">
-                    <img src="images/notch_touch_logo.jpg" alt="" width="64" height="64" class="app-icon" decoding="async">
-                    <div>
-                        <h3 class="app-title">Notch Touch</h3>
-                        <p class="app-desc">Transform your camera cutout into an interactive smart button. Fully customizable gestures and widgets.</p>
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-copy">
+                    <h1>Chæos <span class="line">Studios</span></h1>
+                    <p class="tagline">Premium Utilities for Android Power Users</p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#apps">View apps</a>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.chaos.notchtouch" class="btn" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
-                        <span>Get it on Google Play<span class="sr-only">: Notch Touch (opens in a new tab)</span></span>
-                    </a>
-                </li>
+                </div>
+            </div>
+        </section>
 
-                <li class="app">
-                    <img src="images/transactr_logo.png" alt="" width="64" height="64" class="app-icon" decoding="async">
-                    <div>
-                        <h3 class="app-title">Transactr</h3>
-                        <p class="app-desc">The ultimate student-focused expense tracker. Fast logging, powerful offline analytics, and zero clutter.</p>
-                    </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.chaos.transactr" class="btn" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
-                        <span>Get it on Google Play<span class="sr-only">: Transactr (opens in a new tab)</span></span>
-                    </a>
-                </li>
+        <section id="apps" class="apps" tabindex="-1" aria-labelledby="apps-heading">
+            <div class="wrap">
+                <h2 id="apps-heading" class="sr-only">Our apps</h2>
+                <ul class="app-list">
 
-                <li class="app">
-                    <img src="images/network_switch_logo.jpg" alt="" width="64" height="64" class="app-icon" decoding="async">
-                    <div>
-                        <h3 class="app-title">5G-4G Notifier</h3>
-                        <p class="app-desc">Get instant, silent alerts when your phone drops 5G. Take total control of your network connectivity.</p>
-                    </div>
-                    <!-- TODO: replace the placeholder href below with the real Play Store URL -->
-                    <a href="LINK_TO_YOUR_5G_APP_PLAY_STORE_PAGE" class="btn" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
-                        <span>Get it on Google Play<span class="sr-only">: 5G-4G Notifier (opens in a new tab)</span></span>
-                    </a>
-                </li>
+                    <li class="app">
+                        <img src="images/notch_touch_logo.jpg" alt="" width="64" height="64" class="app-icon" decoding="async">
+                        <div>
+                            <h3 class="app-title">Notch Touch</h3>
+                            <p class="app-desc">Transform your camera cutout into an interactive smart button. Fully customizable gestures and widgets.</p>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.chaos.notchtouch" class="btn" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                            <span>Get it on Google Play<span class="sr-only">: Notch Touch (opens in a new tab)</span></span>
+                        </a>
+                    </li>
 
-                <li class="app">
-                    <img src="images/tic_tac_pro_icon.png" alt="" width="64" height="64" class="app-icon" decoding="async">
-                    <div>
-                        <h3 class="app-title">Tic-Tac-Pro: Infinity XO</h3>
-                        <p class="app-desc">Classic strategy evolved. Featuring true OLED dark mode, premium haptics, and the mind-bending Infinity Mode.</p>
-                    </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.chaos.tictactoe&amp;hl=en_IN" class="btn" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
-                        <span>Get it on Google Play<span class="sr-only">: Tic-Tac-Pro: Infinity XO (opens in a new tab)</span></span>
-                    </a>
-                </li>
+                    <li class="app">
+                        <img src="images/transactr_logo.png" alt="" width="64" height="64" class="app-icon" decoding="async">
+                        <div>
+                            <h3 class="app-title">Transactr</h3>
+                            <p class="app-desc">The ultimate student-focused expense tracker. Fast logging, powerful offline analytics, and zero clutter.</p>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.chaos.transactr" class="btn" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                            <span>Get it on Google Play<span class="sr-only">: Transactr (opens in a new tab)</span></span>
+                        </a>
+                    </li>
 
-                <li class="app app-soon">
-                    <div class="app-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="app-title">Lab Projects</h3>
-                        <p class="app-desc">We are always engineering the next big tool. Stay tuned for our upcoming releases.</p>
-                    </div>
-                    <span class="status">Coming soon</span>
-                </li>
+                    <li class="app">
+                        <img src="images/network_switch_logo.jpg" alt="" width="64" height="64" class="app-icon" decoding="async">
+                        <div>
+                            <h3 class="app-title">5G-4G Notifier</h3>
+                            <p class="app-desc">Get instant, silent alerts when your phone drops 5G. Take total control of your network connectivity.</p>
+                        </div>
+                        <!-- TODO: replace the placeholder href below with the real Play Store URL -->
+                        <a href="LINK_TO_YOUR_5G_APP_PLAY_STORE_PAGE" class="btn" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                            <span>Get it on Google Play<span class="sr-only">: 5G-4G Notifier (opens in a new tab)</span></span>
+                        </a>
+                    </li>
 
-            </ul>
-        </div>
+                    <li class="app">
+                        <img src="images/tic_tac_pro_icon.png" alt="" width="64" height="64" class="app-icon" decoding="async">
+                        <div>
+                            <h3 class="app-title">Tic-Tac-Pro: Infinity XO</h3>
+                            <p class="app-desc">Classic strategy evolved. Featuring true OLED dark mode, premium haptics, and the mind-bending Infinity Mode.</p>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.chaos.tictactoe&amp;hl=en_IN" class="btn" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                            <span>Get it on Google Play<span class="sr-only">: Tic-Tac-Pro: Infinity XO (opens in a new tab)</span></span>
+                        </a>
+                    </li>
+
+                    <li class="app app-soon">
+                        <div class="app-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="app-title">Lab Projects</h3>
+                            <p class="app-desc">We are always engineering the next big tool. Stay tuned for our upcoming releases.</p>
+                        </div>
+                        <span class="status">Coming soon</span>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
     </main>
 
     <footer>
