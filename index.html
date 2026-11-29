@@ -3,349 +3,378 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chæos Studios builds premium utilities for Android power users: Notch Touch, Transactr, 5G-4G Notifier and Tic-Tac-Pro.">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
     <title>Chæos Studios | Premium Android Utilities</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-color: #090a0f; 
-            --card-bg: rgba(26, 29, 36, 0.6); /* Glassy dark */
-            --card-border: rgba(255, 255, 255, 0.08);
-            --accent-color: #8b5cf6; /* Vibrant Chaos Purple */
-            --accent-glow: rgba(139, 92, 246, 0.4);
-            --text-main: #ffffff;
-            --text-secondary: #94a3b8;
+            --bg: #000000;
+            --surface: #0f0f0f;
+            --line: #262626;
+            --line-strong: #404040;
+            --text: #fafafa;
+            --muted: #a3a3a3;
+            --white: #ffffff;
+            --font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            color-scheme: dark;
+            background: var(--bg);
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
             margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            background-image: radial-gradient(circle at top center, #1f1433 0%, #090a0f 100%);
-            background-attachment: fixed;
-            color: var(--text-main);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
+            font-family: var(--font);
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* --- Header Section --- */
-        header {
-            text-align: center;
-            padding: 80px 20px 50px;
+        ::selection { background: var(--white); color: var(--bg); }
+
+        a { color: inherit; }
+
+        :focus-visible {
+            outline: 2px solid var(--white);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -64px;
+            z-index: 10;
+            padding: 12px 18px;
+            background: var(--white);
+            color: var(--bg);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: top 0.15s ease;
+        }
+        .skip-link:focus { top: 16px; }
+
+        .wrap {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 0 20px;
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+            color: var(--bg);
+            background: var(--white);
+            border: 1px solid var(--white);
+            border-radius: 10px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn:hover { background: #d4d4d4; border-color: #d4d4d4; }
+        .btn svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+
+        .btn-ghost {
+            color: var(--text);
+            background: transparent;
+            border-color: var(--line-strong);
+        }
+        .btn-ghost:hover { background: var(--surface); border-color: var(--muted); }
+
+        /* --- Hero --- */
+        .hero {
+            padding: clamp(72px, 16vh, 168px) 0 clamp(56px, 10vh, 112px);
         }
 
         h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
             margin: 0;
-            letter-spacing: -1.5px;
-            background: linear-gradient(270deg, #ffffff, #a8b1ff, #d8b4fe, #ffffff);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientShift 8s ease infinite;
+            font-size: clamp(4rem, 17vw, 11.5rem);
+            font-weight: 700;
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            color: var(--white);
+            animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        h1 .line { display: block; }
+
+        .tagline {
+            max-width: 34ch;
+            margin: 32px 0 0;
+            font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+            line-height: 1.5;
+            color: var(--muted);
+            animation: rise 0.8s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
         }
 
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .hero-actions {
+            margin-top: 36px;
+            animation: rise 0.8s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
         }
 
-        p.subtitle {
-            color: var(--text-secondary);
-            margin-top: 15px;
-            font-size: 1.15rem;
-            letter-spacing: 0.5px;
-            font-weight: 400;
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: none; }
         }
 
-        /* --- Apps Grid --- */
-        .container {
-            max-width: 1100px;
-            width: 90%;
+        /* --- App list --- */
+        .apps { scroll-margin-top: 24px; }
+
+        .app-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .app {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            padding-bottom: 80px;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 20px 28px;
+            padding: 28px 24px;
+            margin: 0 -24px;
+            border-bottom: 1px solid var(--line);
+            transition: background-color 0.2s ease;
         }
-
-        .app-card {
-            background-color: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 20px;
-            padding: 30px;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            border: 1px solid var(--card-border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Subtle top highlight for the glass effect */
-        .app-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-            opacity: 0.5;
-        }
-
-        .app-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(139, 92, 246, 0.5);
-            box-shadow: 0 15px 35px -10px var(--accent-glow), 
-                        0 5px 15px rgba(0,0,0,0.5);
-        }
+        .app:hover { background: var(--surface); }
 
         .app-icon {
-            width: 75px;
-            height: 75px;
-            border-radius: 18px;
+            display: block;
+            width: 64px;
+            height: 64px;
+            border-radius: 15px;
             object-fit: cover;
-            margin-bottom: 20px;
-            background-color: #2a2d36; 
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.05);
+            background: #1a1a1a;
+            border: 1px solid var(--line);
         }
 
         .app-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin: 0 0 8px 0;
-            letter-spacing: -0.5px;
+            margin: 0 0 4px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
         }
 
         .app-desc {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin: 0 0 25px 0;
-            line-height: 1.6;
-            flex-grow: 1; 
+            margin: 0;
+            max-width: 56ch;
+            font-size: 0.975rem;
+            color: var(--muted);
         }
 
-        .coming-soon {
-            background-color: rgba(26, 29, 36, 0.3);
-            border: 1px dashed rgba(255, 255, 255, 0.15);
-            box-shadow: none;
+        /* "Lab Projects" row */
+        .app-soon .app-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px dashed var(--line-strong);
+            color: var(--muted);
         }
-        
-        .coming-soon:hover {
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
+        .app-soon .app-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; }
+        .app-soon:hover { background: transparent; }
 
-        /* --- Aesthetic Play Store Button --- */
-        .store-btn {
+        .status {
             display: inline-flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.03); 
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 10px 20px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            min-width: 160px;
-            margin-top: auto; 
+            min-height: 36px;
+            padding: 0 14px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
-        .store-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: scale(1.03);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .store-icon {
-            width: 28px;
-            height: 28px;
-            margin-right: 12px;
-        }
-
-        .store-text {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-        }
-
-        .store-text span.small {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            letter-spacing: 0.8px;
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
-        .store-text span.large {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #fff;
-            line-height: 1;
-        }
-
-        /* --- Footer & Contact --- */
+        /* --- Footer --- */
         footer {
-            margin-top: auto;
-            padding: 50px 20px;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            width: 100%;
-            background: rgba(0, 0, 0, 0.2);
-            box-sizing: border-box;
+            margin-top: clamp(72px, 12vh, 144px);
+            border-top: 1px solid var(--line);
         }
 
-        .contact-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--accent-color), #6d28d9);
-            color: white;
-            padding: 14px 32px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px 32px;
+            padding-top: 32px;
+            padding-bottom: 40px;
         }
 
         .footer-links {
             display: flex;
-            justify-content: center;
-            gap: 20px;
             flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 24px;
+            font-size: 0.9rem;
+            color: var(--muted);
         }
 
-        .footer-links a, .footer-links span {
-            color: var(--text-secondary);
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--muted);
             text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s ease;
+            transition: color 0.15s ease;
+        }
+        .footer-links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+
+        /* --- Small screens --- */
+        @media (max-width: 680px) {
+            .wrap { padding: 0 20px; }
+            .app { grid-template-columns: auto 1fr; padding: 24px 20px; margin: 0 -20px; gap: 18px 16px; }
+            .app-icon { width: 56px; height: 56px; border-radius: 13px; }
+            .app .btn, .app .status { grid-column: 1 / -1; width: 100%; justify-content: center; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
         }
 
-        .footer-links a:hover {
-            color: white;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
         }
-        
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            h1 { font-size: 2.8rem; }
-            .container { grid-template-columns: 1fr; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Chæos Studios</h1>
-        <p class="subtitle">Premium Utilities for Android Power Users</p>
+    <a class="skip-link" href="#apps">Skip to apps</a>
+
+    <header class="hero">
+        <div class="wrap">
+            <h1>Chæos <span class="line">Studios</span></h1>
+            <p class="tagline">Premium Utilities for Android Power Users</p>
+            <div class="hero-actions">
+                <a class="btn" href="#apps">View apps</a>
+            </div>
+        </div>
     </header>
 
-    <div class="container">
-        
-        <div class="app-card">
-            <img src="images/notch_touch_logo.jpg" alt="Notch Touch Logo" class="app-icon">
-            <h3 class="app-title">Notch Touch</h3>
-            <p class="app-desc">Transform your camera cutout into an interactive smart button. Fully customizable gestures and widgets.</p>
-            
-            <a href="https://play.google.com/store/apps/details?id=com.chaos.notchtouch" class="store-btn" target="_blank">
-                <svg class="store-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-                    <path fill="#4DB6AC" d="M7.4 4.6L7.4 43.4c0 .3.1.5.3.6l.1.1 21.4-21.3L7.7 4C7.5 4.1 7.4 4.3 7.4 4.6z"/>
-                    <path fill="#80CBC4" d="M36 29.8L29.2 22.9 9.1 43.3c.7.6 1.8.6 2.6.2l24.3-13.7z"/>
-                    <path fill="#26A69A" d="M36 18.2L11.7 4.5c-.8-.4-1.9-.4-2.6.2l20.1 20.4L36 18.2z"/>
-                    <path fill="#009688" d="M29.2 22.9L36 29.8c1.3-.7 1.3-1.9 0-2.6l-6.8-4.3z"/>
-                </svg>
-                <div class="store-text">
-                    <span class="small">GET IT ON</span>
-                    <span class="large">Google Play</span>
-                </div>
-            </a>
-        </div>
+    <main id="apps" class="apps" tabindex="-1">
+        <div class="wrap">
+            <h2 class="sr-only">Our apps</h2>
+            <ul class="app-list">
 
-        <div class="app-card">
-            <img src="images/transactr_logo.png" alt="Transactr Logo" class="app-icon">
-            <h3 class="app-title">Transactr</h3>
-            <p class="app-desc">The ultimate student-focused expense tracker. Fast logging, powerful offline analytics, and zero clutter.</p>
-            
-            <a href="https://play.google.com/store/apps/details?id=com.chaos.transactr" class="store-btn" target="_blank">
-                <svg class="store-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-                    <path fill="#4DB6AC" d="M7.4 4.6L7.4 43.4c0 .3.1.5.3.6l.1.1 21.4-21.3L7.7 4C7.5 4.1 7.4 4.3 7.4 4.6z"/>
-                    <path fill="#80CBC4" d="M36 29.8L29.2 22.9 9.1 43.3c.7.6 1.8.6 2.6.2l24.3-13.7z"/>
-                    <path fill="#26A69A" d="M36 18.2L11.7 4.5c-.8-.4-1.9-.4-2.6.2l20.1 20.4L36 18.2z"/>
-                    <path fill="#009688" d="M29.2 22.9L36 29.8c1.3-.7 1.3-1.9 0-2.6l-6.8-4.3z"/>
-                </svg>
-                <div class="store-text">
-                    <span class="small">GET IT ON</span>
-                    <span class="large">Google Play</span>
-                </div>
-            </a>
-        </div>
+                <li class="app">
+                    <img src="images/notch_touch_logo.jpg" alt="" width="64" height="64" class="app-icon" decoding="async">
+                    <div>
+                        <h3 class="app-title">Notch Touch</h3>
+                        <p class="app-desc">Transform your camera cutout into an interactive smart button. Fully customizable gestures and widgets.</p>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.chaos.notchtouch" class="btn" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                        <span>Get it on Google Play<span class="sr-only">: Notch Touch (opens in a new tab)</span></span>
+                    </a>
+                </li>
 
-        <div class="app-card">
-            <img src="images/network_switch_logo.jpg" alt="Network Switch Logo" class="app-icon">
-            <h3 class="app-title">5G-4G Notifier</h3>
-            <p class="app-desc">Get instant, silent alerts when your phone drops 5G. Take total control of your network connectivity.</p>
-            
-            <a href="LINK_TO_YOUR_5G_APP_PLAY_STORE_PAGE" class="store-btn" target="_blank">
-                <svg class="store-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-                    <path fill="#4DB6AC" d="M7.4 4.6L7.4 43.4c0 .3.1.5.3.6l.1.1 21.4-21.3L7.7 4C7.5 4.1 7.4 4.3 7.4 4.6z"/>
-                    <path fill="#80CBC4" d="M36 29.8L29.2 22.9 9.1 43.3c.7.6 1.8.6 2.6.2l24.3-13.7z"/>
-                    <path fill="#26A69A" d="M36 18.2L11.7 4.5c-.8-.4-1.9-.4-2.6.2l20.1 20.4L36 18.2z"/>
-                    <path fill="#009688" d="M29.2 22.9L36 29.8c1.3-.7 1.3-1.9 0-2.6l-6.8-4.3z"/>
-                </svg>
-                <div class="store-text">
-                    <span class="small">GET IT ON</span>
-                    <span class="large">Google Play</span>
-                </div>
-            </a>
-        </div>
+                <li class="app">
+                    <img src="images/transactr_logo.png" alt="" width="64" height="64" class="app-icon" decoding="async">
+                    <div>
+                        <h3 class="app-title">Transactr</h3>
+                        <p class="app-desc">The ultimate student-focused expense tracker. Fast logging, powerful offline analytics, and zero clutter.</p>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.chaos.transactr" class="btn" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                        <span>Get it on Google Play<span class="sr-only">: Transactr (opens in a new tab)</span></span>
+                    </a>
+                </li>
 
-        <div class="app-card">
-            <img src="images/tic_tac_pro_icon.png" alt="Tic-Tac-Pro Logo" class="app-icon">
-            <h3 class="app-title">Tic-Tac-Pro: Infinity XO</h3>
-            <p class="app-desc">Classic strategy evolved. Featuring true OLED dark mode, premium haptics, and the mind-bending Infinity Mode.</p>
-            
-            <a href="https://play.google.com/store/apps/details?id=com.chaos.tictactoe&hl=en_IN" class="store-btn" target="_blank">
-                <svg class="store-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-                    <path fill="#4DB6AC" d="M7.4 4.6L7.4 43.4c0 .3.1.5.3.6l.1.1 21.4-21.3L7.7 4C7.5 4.1 7.4 4.3 7.4 4.6z"/>
-                    <path fill="#80CBC4" d="M36 29.8L29.2 22.9 9.1 43.3c.7.6 1.8.6 2.6.2l24.3-13.7z"/>
-                    <path fill="#26A69A" d="M36 18.2L11.7 4.5c-.8-.4-1.9-.4-2.6.2l20.1 20.4L36 18.2z"/>
-                    <path fill="#009688" d="M29.2 22.9L36 29.8c1.3-.7 1.3-1.9 0-2.6l-6.8-4.3z"/>
-                </svg>
-                <div class="store-text">
-                    <span class="small">GET IT ON</span>
-                    <span class="large">Google Play</span>
-                </div>
-            </a>
-        </div>
+                <li class="app">
+                    <img src="images/network_switch_logo.jpg" alt="" width="64" height="64" class="app-icon" decoding="async">
+                    <div>
+                        <h3 class="app-title">5G-4G Notifier</h3>
+                        <p class="app-desc">Get instant, silent alerts when your phone drops 5G. Take total control of your network connectivity.</p>
+                    </div>
+                    <!-- TODO: replace the placeholder href below with the real Play Store URL -->
+                    <a href="LINK_TO_YOUR_5G_APP_PLAY_STORE_PAGE" class="btn" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                        <span>Get it on Google Play<span class="sr-only">: 5G-4G Notifier (opens in a new tab)</span></span>
+                    </a>
+                </li>
 
-        <div class="app-card coming-soon">
-            <div class="app-icon" style="background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 2rem; border:none;">🚀</div>
-            <h3 class="app-title">Lab Projects</h3>
-            <p class="app-desc">We are always engineering the next big tool. Stay tuned for our upcoming releases.</p>
-        </div>
+                <li class="app">
+                    <img src="images/tic_tac_pro_icon.png" alt="" width="64" height="64" class="app-icon" decoding="async">
+                    <div>
+                        <h3 class="app-title">Tic-Tac-Pro: Infinity XO</h3>
+                        <p class="app-desc">Classic strategy evolved. Featuring true OLED dark mode, premium haptics, and the mind-bending Infinity Mode.</p>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.chaos.tictactoe&amp;hl=en_IN" class="btn" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.2v15.6c0 .5.5.8.9.5l13-7.8c.4-.3.4-.8 0-1l-13-7.8c-.4-.3-.9 0-.9.5z"/></svg>
+                        <span>Get it on Google Play<span class="sr-only">: Tic-Tac-Pro: Infinity XO (opens in a new tab)</span></span>
+                    </a>
+                </li>
 
-    </div>
+                <li class="app app-soon">
+                    <div class="app-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="app-title">Lab Projects</h3>
+                        <p class="app-desc">We are always engineering the next big tool. Stay tuned for our upcoming releases.</p>
+                    </div>
+                    <span class="status">Coming soon</span>
+                </li>
+
+            </ul>
+        </div>
+    </main>
 
     <footer>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chaosclash6000@gmail.com" target="_blank" class="contact-btn">Contact Support</a>
-        
-        <div class="footer-links">
-            <a href="app-ads.txt" target="_blank">View app-ads.txt</a>
-            <a href="#">Privacy Policy</a>
-            <span>&copy; 2026 Chæos Studios</span>
+        <div class="wrap footer-inner">
+            <nav class="footer-links" aria-label="Footer">
+                <a href="app-ads.txt" target="_blank" rel="noopener noreferrer">View app-ads.txt<span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="#">Privacy Policy</a>
+                <span>&copy; 2026 Chæos Studios</span>
+            </nav>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chaosclash6000@gmail.com" target="_blank" rel="noopener noreferrer" class="btn">Contact Support<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
     </footer>
 
