@@ -86,6 +86,18 @@ const Sync = (() => {
   // Unknown columns stay null, which the Sheets API leaves untouched.
   const cells = (head, o) => head.map(h => h in o ? o[h] : null);
 
+  // Rows marked as deleted in the sheet, newest first. Works on a copy, so looking changes nothing.
+  function listDeleted(S, values) {
+    const copy = structuredClone({home: S.home, src: S.src, cat: S.cat, app: S.app}), rows = table(values, COLS, 'Entries').rows;
+    const seen = new Set([...S.E.map(e => e.id), ...rows.filter(r => !txt(r.o['Deleted'])).map(r => txt(r.o['ID']))]), out = [];
+    for (const r of rows) {
+      const id = txt(r.o['ID']); if (!txt(r.o['Deleted']) || !id || seen.has(id)) continue;
+      const e = parse(r.o, copy); if (!e) continue;
+      seen.add(id); out.push({o: r.o, e, who: e.t === 'in' ? nameOf(copy, 'src', e.src) : e.name, when: date(r.o['Deleted'])});
+    }
+    return out.sort((a, b) => a.when === b.when ? (a.e.date < b.e.date ? 1 : -1) : a.when < b.when ? 1 : -1);
+  }
+
   // How many changes this device still has to send.
   function pending(S) {
     const seen = new Set(S.E.map(e => e.id)), L = items(S), ids = new Set(L.map(x => x.id));
@@ -199,6 +211,7 @@ const Sync = (() => {
   }
   const push = (id, data) => api(`${SHEETS}${id}/values:batchUpdate`, 'POST', {valueInputOption: 'RAW', data});
 
+  const deleted = async S => listDeleted(S, (await api(`${SHEETS}${S.sheet}/values:batchGet?ranges='Entries'&valueRenderOption=UNFORMATTED_VALUE`)).valueRanges[0].values || []);
   // S is the live state: everything after the last read and before the first write happens without waiting.
   async function run(getS, onMerge, missing) {
     let S = getS(); const id = await locate(S); await tabs(id, S);
@@ -213,8 +226,8 @@ const Sync = (() => {
     const copy = structuredClone({home: S.home, fy: S.fy, E: S.E, src: S.src, cat: S.cat, app: S.app, base: S.base}), plan = merge(copy, ev, lv, missing);
     Object.assign(S, copy, {sheet: id}); onMerge();
     const settle = (k, list) => { if (getS().sheet !== id) return; const base = getS().base[k]; list.forEach(p => p.twin ? 0 : p.del ? delete base[p.id] : base[p.id] = p.s); };
-    const data = [];
-    for (const [k, tab, cols] of [['L', 'Lists', LCOLS], ['E', 'Entries', COLS]]) for (const p of plan.put[k]) data.push({range: `'${tab}'!A${p.at}`, values: [p.del ? plan.head[k].map(h => h === 'Deleted' ? 'Yes' : null) : cells(plan.head[k], p.o)]});
+    const now = new Date(), stamp = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(x => String(x).padStart(2, '0')).join('-'), data = [];
+    for (const [k, tab, cols] of [['L', 'Lists', LCOLS], ['E', 'Entries', COLS]]) for (const p of plan.put[k]) data.push({range: `'${tab}'!A${p.at}`, values: [p.del ? plan.head[k].map(h => h === 'Deleted' ? (k === 'E' && !p.twin ? stamp : 'Yes') : null) : cells(plan.head[k], p.o)]});
     if (data.length) { await push(id, data); settle('L', plan.put.L); settle('E', plan.put.E); }
     for (const [k, tab] of [['L', 'Lists'], ['E', 'Entries']]) if (plan.add[k].length) {
       await api(`${SHEETS}${id}/values/${encodeURIComponent(`'${tab}'!A1`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, 'POST', {values: plan.add[k].map(p => cells(plan.head[k], p.o))});
@@ -222,6 +235,6 @@ const Sync = (() => {
     }
     if (getS().sheet === id) { getS().last = Date.now(); getS().bad = plan.bad; } onMerge();
   }
-  return {COLS, LCOLS, ALL, SPLIT, row, str, parse, merge, pending, run, signIn, signOut, signedIn, _token: t => token = t};
+  return {COLS, LCOLS, ALL, SPLIT, row, str, parse, merge, pending, deleted, run, signIn, signOut, signedIn, _token: t => token = t};
 })();
 if (typeof module !== 'undefined') module.exports = Sync;

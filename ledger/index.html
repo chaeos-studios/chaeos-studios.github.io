@@ -27,9 +27,13 @@
 <main><div id="sync" role="status"></div><div id="view"></div></main>
 </div>
 <dialog id="dlg" aria-label="Entry"></dialog>
+<dialog id="ask" aria-labelledby="asktitle"></dialog>
+<div id="lock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="9" height="22" rx="2.5"/><rect x="13" y="1" width="10" height="9" rx="2.5"/><rect x="13" y="14" width="10" height="9" rx="2.5"/></svg><h1>Ledger is locked</h1><p id="lockmsg" role="status"></p><button class="main" data-a="unlock" id="unlock">Unlock</button><button class="quiet" data-a="lockwipe" id="lockwipe">Can't unlock?</button></div>
 <div id="toast" role="status" hidden></div>
 <script src="config.js"></script>
 <script src="sync.js"></script>
+<script src="rules.js"></script>
+<script src="lock.js"></script>
 <script src="app.js"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
 </body>

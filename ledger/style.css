@@ -79,3 +79,9 @@ dialog{max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}.cols{gap:1px}
 #sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:20px;font-size:14px;color:var(--dim)}#sync button{font-size:14px;color:var(--ink)}#sync .err{flex-basis:100%}
 [hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--up);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+#lock{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}#lock svg{width:56px;fill:var(--mint);margin-bottom:10px}#lock p{color:var(--dim);max-width:34ch}#lock .main{min-width:200px}
+body.locked #app,body.locked #toast{display:none}body.cover #app,body.cover dialog,body.cover #toast{visibility:hidden}
+.due{margin-bottom:16px}.due h2{margin-bottom:6px}.due .item{flex-wrap:wrap;cursor:default}.due .item:hover{background:none}.due .t{flex:1 1 220px}
+.warn{background:#3a2420;color:#ffc4b8;border-radius:12px;padding:12px 14px;font-size:15px}.warn.soft{background:var(--up);color:var(--dim)}.warn:empty{display:none}
+#ask{width:min(440px,calc(100% - 32px));margin:auto;border-radius:20px}#ask>div{padding:22px;display:grid;gap:14px}#ask .was{background:var(--up);border-radius:12px;padding:12px 14px}#ask .was b{display:block;font-weight:600}
+@media(max-width:600px){.due .item button{flex:1 1 28%;padding:0 8px;font-size:15px}.due .t{flex:1 1 100%}}
